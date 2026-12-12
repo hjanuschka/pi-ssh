@@ -994,10 +994,13 @@ export default function piSshExtension(pi: ExtensionAPI): void {
     if (!conn) return;
 
     const localPrefix = `Current working directory: ${localCwd}`;
-    const remotePrefix = `Current working directory: ${conn.remoteCwd} (via SSH ${conn.remote}${conn.port !== undefined ? `, port ${conn.port}` : ""})`;
+    const remoteLocation = `${conn.remoteCwd} (via SSH ${conn.remote}${conn.port !== undefined ? `, port ${conn.port}` : ""})`;
+    const remotePrefix = `Current working directory: ${remoteLocation}`;
+    const localCwdSection = `<cwd>\n${localCwd}\n</cwd>`;
+    const remoteCwdSection = `<cwd>\n${remoteLocation}\n</cwd>`;
 
-    if (!event.systemPrompt.includes(localPrefix)) return;
-    let modified = event.systemPrompt.replace(localPrefix, remotePrefix);
+    if (!event.systemPrompt.includes(localPrefix) && !event.systemPrompt.includes(localCwdSection)) return;
+    let modified = event.systemPrompt.replace(localPrefix, remotePrefix).replace(localCwdSection, remoteCwdSection);
     if (remoteContextSection) {
       modified += remoteContextSection;
     }
