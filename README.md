@@ -33,7 +33,9 @@ This is useful when:
   - Ctrl-C interrupts the current remote command but keeps the SSH session alive
 - Remote execution for user `!` commands
 - Status indicator in the pi UI when SSH mode is active
-- System prompt cwd rewrite to reflect remote cwd
+- System prompt cwd rewrite to reflect remote cwd in both legacy
+  `Current working directory:` and newer `<cwd>` prompts; remote
+  `AGENTS.md` / `CLAUDE.md` context is appended in either format
 
 ## Requirements
 
